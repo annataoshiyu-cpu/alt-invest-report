@@ -1,4 +1,5 @@
-import google.generativeai as genai
+from google import genai
+from google.genai import types
 import smtplib
 from email.mime.text import MIMEText
 from datetime import datetime
@@ -6,8 +7,7 @@ import os
 
 date_str = datetime.now().strftime("%Y年%m月%d日")
 
-genai.configure(api_key=os.environ["GEMINI_API_KEY"])
-model = genai.GenerativeModel("gemini-1.5-flash")
+client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 
 prompt = f"""你是一名专注于另类投资市场资讯的专业投资者。请整理截至{date_str}的最新另类投资市场动态双周报，重点覆盖过去一周内的重大事件。输出使用中文。
 
@@ -68,7 +68,10 @@ prompt = f"""你是一名专注于另类投资市场资讯的专业投资者。�
 【语气要求】客观中立，不使用推荐性措辞，不确定信息标注"来源待核实"。"""
 
 print("正在生成报告...")
-response = model.generate_content(prompt)
+response = client.models.generate_content(
+    model="gemini-2.0-flash",
+    contents=prompt
+)
 report = response.text
 print("报告生成完成，正在发送邮件...")
 
