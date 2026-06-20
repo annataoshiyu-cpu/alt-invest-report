@@ -7,7 +7,7 @@ import os
 date_str = datetime.now().strftime("%Y年%m月%d日")
 
 genai.configure(api_key=os.environ["GEMINI_API_KEY"])
-model = genai.GenerativeModel("gemini-2.0-flash")
+model = genai.GenerativeModel("gemini-1.5-flash")
 
 prompt = f"""你是一名专注于另类投资市场资讯的专业投资者。请整理截至{date_str}的最新另类投资市场动态双周报，重点覆盖过去一周内的重大事件。输出使用中文。
 
