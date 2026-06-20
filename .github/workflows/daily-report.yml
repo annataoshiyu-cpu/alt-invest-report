@@ -2,8 +2,8 @@ name: Alt Invest Daily Report
 
 on:
   schedule:
-    - cron: '0 0 * * 3'
-    - cron: '0 0 * * 0'
+    - cron: '0 4 * * 3'
+    - cron: '0 4 * * 0'
   workflow_dispatch:
 
 jobs:
