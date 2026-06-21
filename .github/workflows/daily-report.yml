@@ -2,7 +2,8 @@ name: Alt Invest Daily Report
 
 on:
   schedule:
-    - cron: '0 4 * * *'
+    - cron: '0 4 * * *'   # 12:00 HKT (主触发)
+    - cron: '0 5 * * *'   # 13:00 HKT (备用触发，若主触发失败)
   workflow_dispatch:
 
 jobs:
